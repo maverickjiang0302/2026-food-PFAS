@@ -6,7 +6,7 @@ Code for the manuscript
 > strategies* (submitted to *Science*).
 
 The code (1) estimates the concentration of PFOS, PFOA, PFNA and PFHxS (ΣPFAS) in every food item of 188 countries from a
-compiled database of 11,369 food measurements and a cross-validated concentration model; (2) combines these concentrations
+compiled database of 10,800 food measurements and a cross-validated concentration model; (2) combines these concentrations
 with FAOSTAT food balance sheets and bilateral trade data to estimate dietary intake with and without trade, the PFAS
 embedded in international food trade and its uncertainty (1,000 Monte Carlo draws); and (3) estimates the cuts in PFAS
 concentrations needed for each country to reach the EFSA tolerable level under single and combined policies, and two
@@ -64,7 +64,7 @@ or run the scripts one by one from their own folders (`python <script>`), analys
 | Step | Script | Main output (`01_Data/02_Processed`) |
 |---|---|---|
 | 6 | `analysis/step6_intake_notrade.py` | cleaned concentration records, food supply of 188 countries (2020-2022), data grades and data coverage |
-| 7 | `analysis/step7_global_concentration.py` | concentration of every country × food item × compound (`FoodPFAS_global_concentration_long.csv`), cross-validation (table S8) and calibrated prediction intervals (table S9) |
+| 7 | `analysis/step7_global_concentration.py` | concentration of every country × food item × compound (`FoodPFAS_global_concentration_long.csv`), cross-validation (table S7) and calibrated prediction intervals (table S8) |
 | 8 | `analysis/step8_trade_weighting.py` | trade-weighted concentrations, EDI with and without trade (`FoodPFAS_trade_intake_country.csv`), bilateral PFAS flows (`FoodPFAS_trade_virtual_flows.csv`) |
 | 9 | `analysis/step9_montecarlo.py` | 95% uncertainty intervals by country and continent, continent source matrix (1,000 draws) |
 
@@ -79,13 +79,13 @@ manuscript.
 | Fig. 2 | `figures/fig2_trade.py` |
 | Fig. 3 | `figures/fig3_key_countries.py` |
 | Fig. 4 | `figures/fig4_targets.py` (single policies: cut needed by country) |
-| Fig. 5 | `figures/fig5_strategies.py` (combined regulation; broad and targeted strategies; tables S11 and S12) |
+| Fig. 5 | `figures/fig5_strategies.py` (combined regulation; broad and targeted strategies; tables S10 and S11) |
 | figs. S1-S12 | `supplementary/figS01_TopCountries.py` … `supplementary/figS12_ModelValidation.py` (numbered as in the supplementary materials) |
 
 Values of the supplementary tables: tables S1-S2, `FoodPFAS_MC_intake_country.csv` and `FoodPFAS_MC_intake_continent.csv`;
-table S3, `FoodPFAS_trade_intake_country.csv` (columns `EDI_tradeS1_*`, scenario R); tables S4-S5, Fig. 3 source data;
-table S6, `FoodPFAS_intake_data_coverage.csv`; table S7, food items in `FoodPFAS_intake_country_item.csv`; tables S8-S9,
-`FoodPFAS_global_concentration_dataset.xlsx`; table S10, Fig. 4 source data; tables S11-S12, Fig. 5 and fig. S10 source data.
+tables S3-S4, Fig. 3 source data; table S5, `FoodPFAS_intake_data_coverage.csv`; table S6, food items in
+`FoodPFAS_intake_country_item.csv`; tables S7-S8, `FoodPFAS_global_concentration_dataset.xlsx`; table S9, Fig. 4 and
+Fig. 5 source data; tables S10-S11, Fig. 5 and fig. S10 source data.
 
 ## Concentration database
 

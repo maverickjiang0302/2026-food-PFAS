@@ -71,6 +71,11 @@ MANUAL_EXCLUDE = {
     "L:S1021949818300279": "Taiwan 2018 market survey: PFOA in rice, flour and all meats is 7–12 ng/g, 2–3 orders of magnitude above other countries; suspected unit or method problem",
     "L:4c02044": "Ecological monitoring study of sharks (thresher and reef sharks), apex predators not representative of fish eaten by people",
     "L:S1001074217316741": "Wildlife monitoring study of alligator tail meat, not market food",
+    # studies whose authors attribute the levels to nearby fluorochemical industry (Shandong, Yellow-Bohai Sea coast)
+    "L:S026974912300516X": "Yellow-Bohai Sea aquatic products; high levels attributed to fluoropolymer manufacture",
+    "L:S0025326X23008998": "Shandong shellfish; sources attributed to metal plating, textile and fluoropolymer industries",
+    "L:S0025326X24004107": "Shandong bivalves; hazard ratios > 1, local sources",
+    "L:S0025326X25010744": "Portuguese coast non-target screening (semi-quantitative PFAS, single fish); not a quantitative survey",
 }
 # Record-level manual exclusions (dataset, country, FBS food item, compound, sampling year): reason given after each
 MANUAL_EXCLUDE_RECORDS = [
@@ -119,8 +124,36 @@ FBS_ISO = {"Australia": "AUS", "Austria": "AUT", "Belgium": "BEL", "Bangladesh":
     "South Africa": "ZAF", "Zambia": "ZMB", "Benin": "BEN", "Cameroon": "CMR"}
 
 
+def china_tds6():
+    """6th China Total Diet Study 2016-2019, 24 provinces, composite samples (China CDC Weekly 4, 168-171; Table S1, mean, ng/g ww).
+    (DF >= 50%: detected mean; 0 < DF < 50%: [0, mean]; DF = 0: [0, reporting limit])"""
+    G = {"Meats": "Meat (mixed)", "Eggs": "Eggs", "Aquatic food": "Fish, Seafood (mixed)", "Milk": "Milk - Excluding Butter",
+         "Cereals": "Cereals - Excluding Beer", "Potatoes": "Starchy Roots", "Legumes": "Pulses", "Vegetables": "Vegetables",
+         "Fruits": "Fruits - Excluding Wine"}
+    #            PFOS (df, mean/limit)     PFOA              PFNA             PFHxS
+    T = {"Meats": {"PFOS": (79.2, .06), "PFOA": (75.0, .04), "PFNA": (41.7, .01), "PFHxS": (4.2, .004)},
+         "Eggs": {"PFOS": (95.8, .07), "PFOA": (83.3, .18), "PFNA": (29.2, .004), "PFHxS": (8.3, .002)},
+         "Aquatic food": {"PFOS": (100, .48), "PFOA": (66.7, .05), "PFNA": (91.7, .06), "PFHxS": (0, .003)},
+         "Milk": {"PFOS": (0, .004), "PFOA": (0, .006), "PFNA": (0, .002), "PFHxS": (0, .003)},
+         "Cereals": {"PFOS": (4.2, .001), "PFOA": (12.5, .01), "PFNA": (0, .002), "PFHxS": (8.3, .01)},
+         "Legumes": {"PFOS": (4.2, .01), "PFOA": (12.5, .01), "PFNA": (0, .002), "PFHxS": (12.5, .01)},
+         "Potatoes": {"PFOS": (0, .004), "PFOA": (16.7, .004), "PFNA": (0, .002), "PFHxS": (4.2, .002)},
+         "Vegetables": {"PFOS": (0, .004), "PFOA": (20.8, .01), "PFNA": (0, .002), "PFHxS": (4.2, .006)},
+         "Fruits": {"PFOS": (4.2, .002), "PFOA": (0, .006), "PFNA": (0, .002), "PFHxS": (0, .003)}}
+    rows = []
+    for cat, d in T.items():
+        for comp, (df, v) in d.items():
+            lb = v if df >= 50 else 0.0
+            rows.append(dict(record_id=f"TDS6_{cat}_{comp}", data_type="official", dataset_id="L:ccdcw2022.042", doi="10.46234/ccdcw2022.042",
+                             iso3="CHN", year_mid=2017.5, fbs_group=G[cat], food_name_original=f"TDS composite: {cat}", tissue="edible",
+                             sample_source="total_diet_study", sampling_strategy="total diet study", compound=comp, is_efsa4=True,
+                             include_main=True, statistic="mean", n_samples=24, value_LB_ng_g=lb, value_UB_ng_g=v, value_MB_ng_g=(lb + v) / 2))
+    return pd.DataFrame(rows)
+
+
 def load_conc():
     m = pd.read_csv(P / "FoodPFAS_master_long.csv", low_memory=False)
+    m = pd.concat([m, china_tds6()], ignore_index=True)          # 6th China Total Diet Study (Wang et al. 2022)
     x = m[(m.is_efsa4.astype(str) == "True") & (m.include_main.astype(str) == "True")].copy()
     x = x.dropna(subset=["value_LB_ng_g", "value_UB_ng_g", "iso3"])
     x = x[~x.tissue.isin(["whole_body"])]
@@ -169,6 +202,17 @@ def load_conc():
     sel = x.sampling_strategy.astype(str).str.contains("Selective", case=False)
     x["tier"] = np.select([(off & ~sel) | x.sample_source.eq("total_diet_study"), ~off & x.sample_source.isin(MARKET_SOURCES)], [1, 2], 3)
     x["rep"] = x.tier <= 2
+    # R2: analytical method-development papers with samples of unknown origin are not used
+    mdev = x.sampling_strategy.astype(str).str.contains("method_development") & x.tier.eq(3)
+    x = x[~mdev]
+    # R3: where national (tier 1) data for a food group exist only as composites, they replace lower-tier item data of that group
+    pool_ = np.where(x.fbs_group.eq("Offals, Edible"), "Offal", x.module)
+    k = pd.Series(list(zip(x.iso3, pool_)), index=x.index)
+    t1mix = set(k[(x.tier == 1) & x["item"].isna()]); t1item = set(k[(x.tier == 1) & x["item"].notna()])
+    only = t1mix - t1item
+    drop = k.isin(only) & (x.tier > 1)
+    x = x[~drop]
+    print(f"  removed method-development records of unknown origin: {int(mdev.sum())}; lower-tier records replaced by national composites: {int(drop.sum())} in {sorted(only)}")
     x["pool"] = np.where(x.fbs_group.eq("Offals, Edible"), "Offal", x.module)
     x["w"] = pd.to_numeric(x.n_samples, errors="coerce").fillna(1).clip(lower=1)
     print(f"  concentration records: {len(x)}, {x.iso3.nunique()} countries/areas")

@@ -3,8 +3,11 @@
 # diet by an intensity v (0-100%, steps of 1%) and the rest of the diet is unchanged.
 # a, domestic regulation (domestic part of all food) and trade regulation (imported part of all food) (Fig. 4a,b);
 #    dots, 25, 50 and 75%.
-# b, one food group, domestic and imported part (Fig. 4c-j).
-# Dashed line, current share. Inputs as Fig. 4.
+# b, one food group, domestic and imported part (Fig. 4c,d and panels c-h).
+# Dashed line, current share.
+# c-h, maps as in Fig. 4 for the six food groups not shown there (vegetables, fruits, eggs, cereals, milk, roots and pulses):
+#    lowest v at which the EDI is at or below the tolerable level; red, not reached even at 100%.
+# Inputs as Fig. 4, plus 01_Data/01_Raw/NaturalEarth/ne_110m_admin0_countries_simplified.geojson.
 # Output: 04_Figures/FigS08_PolicyCurves.pdf / .png and _source_data.xlsx
 from pathlib import Path
 import json
@@ -13,6 +16,8 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import Polygon, Patch
+from matplotlib.colors import LinearSegmentedColormap
 
 ROOT = Path(__file__).resolve().parents[2]
 P = ROOT / "01_Data" / "02_Processed"
@@ -69,10 +74,16 @@ for k in KEYS:
 print("current share at or below:", round(SHARE["Domestic"][0], 1))
 
 
-FW, FH = 180, 70
+# ---------------- layout (mm) ----------------
+FW = 180
+mapw = 85.0
+maph = mapw * 145 / 360
+XS = [3.0, 92.0]
+TOP, PITCH = 75.0, maph + 5.0                    # maps start below the two curve panels (top 70 mm)
+FH = TOP + 3 * PITCH + 5
 fig = plt.figure(figsize=(FW / 25.4, FH / 25.4))
-axA = fig.add_axes([16 / FW, 13 / FH, 70 / FW, 50 / FH])
-axB = fig.add_axes([106 / FW, 13 / FH, 70 / FW, 50 / FH])
+axA = fig.add_axes([16 / FW, 1 - 57 / FH, 70 / FW, 50 / FH])
+axB = fig.add_axes([106 / FW, 1 - 57 / FH, 70 / FW, 50 / FH])
 cur = SHARE["Domestic"][0]
 for k, col, lab in [("Domestic", "#225ea8", "Domestic regulation"), ("Imported", "#e6550d", "Trade regulation")]:
     axA.plot(GRID * 100, SHARE[k], color=col, lw=1.4, label=lab, zorder=3)
@@ -81,8 +92,8 @@ axA.set_ylim(0, 100)
 axA.set_yticks([0, 25, 50, 75, 100])
 for f_ in ORDER:
     axB.step(GRID * 100, SHARE[f_], where="post", color=GCOL[f_], lw=1.1, label=f_, zorder=3)
-axB.set_ylim(0, 15)
-axB.set_yticks([0, 5, 10, 15])
+axB.set_ylim(0, 100)
+axB.set_yticks([0, 25, 50, 75, 100])
 for ax, l in [(axA, "a"), (axB, "b")]:
     ax.axhline(cur, color="#9a9a9a", lw=0.6, ls=(0, (3, 2)), zorder=1)
     ax.set_xlim(0, 100)
@@ -93,7 +104,60 @@ for ax, l in [(axA, "a"), (axB, "b")]:
 axA.text(98, cur - 0.8, "Current", fontsize=7, color=MUTED, ha="right", va="top")
 axA.legend(loc="upper left", fontsize=8, frameon=False, handlelength=1.6, labelspacing=0.3)
 axB.legend(loc="upper left", ncol=2, fontsize=7.5, frameon=False, handlelength=1.4, labelspacing=0.25, columnspacing=0.8)
+
+# ---------------- c-h, maps of the six other food groups ----------------
+MAPS = ["Vegetables", "Fruits", "Eggs", "Cereals", "Milk", "Roots & pulses"]
+# sequential ramp of Fig. 4 (ColorBrewer YlGnBu); classes of 20%
+RAMP = LinearSegmentedColormap.from_list("cut", ["#f3f8c0", "#c7e9b4", "#7fcdbb", "#41b6c4", "#1d91c0", "#225ea8", "#253494",
+                                                  "#081d58"])
+BINS = [0, 0.2, 0.4, 0.6, 0.8, 1.0]
+SEQ = [RAMP((2 * k + 1) / 9) for k in range(5)]
+MET, NOTR, LAND = "#c9c9c9", "#d7191c", "#f2f2f2"
+BLAB = ["Below", "≤20", "20–40", "40–60", "60–80", "80–100", "Not reached"]
+BCOL = [MET] + SEQ + [NOTR]
+
+
+def colour(v):
+    if np.isnan(v):
+        return NOTR
+    if v == 0:
+        return MET
+    return SEQ[min(int(np.digitize(v, BINS[1:-1], right=True)), 4)]
+
+
+geo = json.load(open(ROOT / "01_Data" / "01_Raw" / "NaturalEarth" / "ne_110m_admin0_countries_simplified.geojson"))
+SHAPES = []
+for f in geo["features"]:
+    iso = f["properties"]["iso"] if f["properties"]["iso"] != "-99" else f["properties"]["iso_eh"]
+    if iso == "ATA":
+        continue
+    polys = f["geometry"]["coordinates"] if f["geometry"]["type"] == "MultiPolygon" else [f["geometry"]["coordinates"]]
+    SHAPES.append((iso, [np.array(p[0]) for p in polys]))
+LET = "cdefgh"
+for n, k in enumerate(MAPS):
+    r, c = divmod(n, 2)
+    y = TOP + r * PITCH
+    ax = fig.add_axes([XS[c] / FW, 1 - (y + maph) / FH, mapw / FW, maph / FH])
+    for iso, polys in SHAPES:
+        fc = colour(NEED_C[k][iso]) if iso in NEED_C.index else LAND
+        for p in polys:
+            ax.add_patch(Polygon(p, closed=True, fc=fc, ec=BORDER, lw=0.2))
+    ax.set_xlim(-180, 180)
+    ax.set_ylim(-60, 85)
+    ax.set_aspect("equal")
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    fig.text((XS[c] - 2.5) / FW, 1 - (y - 4.6) / FH, str(LET[n]).upper(), fontsize=10, fontweight="bold", va="top")
+    fig.text((XS[c] + 4.0) / FW, 1 - (y - 4.6) / FH, k, fontsize=9, va="top")
+fig.legend(handles=[Patch(fc=c, ec="none", label=l) for c, l in zip(BCOL, BLAB)], loc="upper center", ncol=7,
+           bbox_to_anchor=(0.5, 1 - (TOP + 3 * PITCH - 3) / FH), frameon=False, fontsize=8, handlelength=1.1,
+           columnspacing=1.0, handletextpad=0.4)
 fig.savefig(OUT / "FigS08_PolicyCurves.pdf")
 fig.savefig(OUT / "FigS08_PolicyCurves.png", dpi=300)
-pd.DataFrame({"intensity_pct": GRID * 100, **{k: SHARE[k] for k in KEYS}}).to_excel(
-    OUT / "FigS08_PolicyCurves_source_data.xlsx", sheet_name="pop_share_at_or_below", index=False)
+with pd.ExcelWriter(OUT / "FigS08_PolicyCurves_source_data.xlsx") as wr:
+    pd.DataFrame({"intensity_pct": GRID * 100, **{k: SHARE[k] for k in KEYS}}).to_excel(wr, sheet_name="pop_share_at_or_below",
+                                                                                          index=False)
+    pd.DataFrame({"iso3": ISO, "population": w.values, **{"cut_needed_" + k: NEED_C[k].values for k in MAPS}}).to_excel(
+        wr, sheet_name="country_cut_needed", index=False)

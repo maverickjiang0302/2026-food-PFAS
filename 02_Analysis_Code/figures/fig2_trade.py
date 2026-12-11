@@ -92,11 +92,11 @@ ABBR = {"Europe": "EU", "Asia": "AS", "North America": "NA", "South America": "S
 SHORT = {"North America": "N. America", "South America": "S. America"}
 
 # ---------------- a and b: maps ----------------
-binsA = [0, 1, 2, 5, 10, 100]                                    # same EDI classes as Fig. 1a
-BLUE5 = ["#d4e6fa", "#9cc3f2", "#4a8fe0", "#1f66bf", "#0d3a75"]
+binsA = [0, 0.63, 1, 1.5, 2, 3, 100]                             # same EDI classes as Fig. 1a (0.63 = tolerable level)
+BLUE5 = ["#ffffcc", "#c7e9b4", "#7fcdbb", "#41b6c4", "#2c7fb8", "#253494"]   # yellow-green-blue: distinct steps
 cmapA, normA = ListedColormap(BLUE5), BoundaryNorm(binsA, len(BLUE5))
-binsG = [-101, -50, -25, -5, 5, 25, 50, 101]
-GCOL = ["#b5520f", "#e8924f", "#f7cfa8", "#e6e6e6", "#b0d0f5", "#4a8fe0", "#0d3a75"]
+binsG = [-101, -50, -25, -10, -5, 5, 10, 25, 50, 101]
+GCOL = ["#7f3b08", "#c75e0e", "#f0974a", "#fdd3a5", "#ececec", "#c3dbf3", "#79ade3", "#2f6fbf", "#0b3470"]
 cmapG, normG = ListedColormap(GCOL), BoundaryNorm(binsG, len(GCOL))
 vA = dict(zip(cty.iso3, cty.EDI_notrade_CE))
 vG = dict(zip(cty.iso3, cty.EDI_GT_pct))
@@ -135,11 +135,14 @@ for ax in (axA, axG):
     ax.set_yticks([])
     for sp in ax.spines.values():
         sp.set_visible(False)                            # maps without an outer frame
-cb = ColorbarBase(caA, cmap=cmapA, norm=normA, orientation="horizontal", boundaries=binsA[:-1] + [12], extend="max",
+cb = ColorbarBase(caA, cmap=cmapA, norm=normA, orientation="horizontal", boundaries=binsA[:-1] + [4], extend="max",
                   ticks=binsA[:-1], spacing="uniform", extendfrac=0.08)
+cb.set_ticklabels(["0", "0.63", "1", "1.5", "2", "3"])
 cb.set_label("EDI without trade (ng kg$^{-1}$ bw day$^{-1}$)", labelpad=2)
-cb = ColorbarBase(caG, cmap=cmapG, norm=normG, orientation="horizontal", boundaries=[-100, -50, -25, -5, 5, 25, 50, 100],
-                  ticks=[-100, -50, -25, -5, 5, 25, 50, 100], spacing="uniform")
+cmapGb = ListedColormap(GCOL[1:-1]).with_extremes(under=GCOL[0], over=GCOL[-1])   # < -50 and > 50 as end triangles
+GB = [-50, -25, -10, -5, 5, 10, 25, 50]
+cb = ColorbarBase(caG, cmap=cmapGb, norm=BoundaryNorm(GB, len(GB) - 1), orientation="horizontal", boundaries=[-60] + GB + [60],
+                  extend="both", ticks=GB, spacing="uniform", extendfrac=0.08)
 cb.set_label("Contribution of trade to EDI (%)", labelpad=2)
 for c_ in (caA, caG):
     c_.tick_params(length=2, width=0.5, pad=1.5)

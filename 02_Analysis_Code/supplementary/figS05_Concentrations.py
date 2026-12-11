@@ -62,9 +62,9 @@ axA = fig.add_axes([0.13, 0.27, 0.47, 0.53])
 axCb = fig.add_axes([0.13, 0.12, 0.40, 0.028])
 
 # ---- a: heatmap ----
-bins = [0, 0.05, 0.1, 0.2, 0.4, 0.8, 1.6]
+bins = [0, 0.015, 0.03, 0.06, 0.12, 0.25, 0.5]
 cmap = ListedColormap(["#f4f1e8", "#dce9e4", "#b5d6d0", "#7fb6b6", "#4c8f9e", "#235f7c", "#0f3a55"])
-norm = BoundaryNorm(bins + [3.2], cmap.N)
+norm = BoundaryNorm(bins + [1.2], cmap.N)
 M = np.column_stack([H.values, allf.reindex(H.index).values])
 cols = ORDER + ["All foods"]
 im = axA.imshow(M, cmap=cmap, norm=norm, aspect="auto")
@@ -72,7 +72,7 @@ for i in range(M.shape[0]):
     for j in range(M.shape[1]):
         v = M[i, j]
         axA.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=7.5,
-                 color="white" if v >= 0.4 else INK, fontweight="bold" if j == len(cols) - 1 else "normal")
+                 color="white" if v >= 0.25 else INK, fontweight="bold" if j == len(cols) - 1 else "normal")
 axA.set_xticks(range(len(cols)), cols, rotation=40, ha="right", fontsize=9)
 axA.xaxis.tick_top(); axA.tick_params(axis="x", labeltop=True, labelbottom=False, length=0)
 plt.setp(axA.get_xticklabels(), rotation=45, ha="left", rotation_mode="anchor")
@@ -86,8 +86,8 @@ axA.axvline(len(cols) - 1.5, color=INK, lw=0.8)
 axA.axhline(len(H.index) - 1.5, color=INK, lw=0.8)
 for s in axA.spines.values():
     s.set_visible(False)
-cb = fig.colorbar(im, cax=axCb, orientation="horizontal", ticks=bins + [3.2])
-cb.ax.set_xticklabels(["0", "0.05", "0.1", "0.2", "0.4", "0.8", "1.6", "3.2"], fontsize=7.5)
+cb = fig.colorbar(im, cax=axCb, orientation="horizontal", ticks=bins + [1.2])
+cb.ax.set_xticklabels(["0", "0.015", "0.03", "0.06", "0.12", "0.25", "0.5", "1.2"], fontsize=7.5)
 cb.set_label("Mean ΣPFAS concentration in food eaten (ng g$^{-1}$ wet weight)", fontsize=9)
 cb.outline.set_linewidth(0.4); cb.ax.tick_params(length=2)
 

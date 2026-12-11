@@ -4,9 +4,10 @@
 # concentration of part of the diet by an intensity v (0-100%, steps of 1%); the rest of the diet is unchanged:
 #   a, domestic regulation: the domestic part of every food group;
 #   b, trade regulation: the imported part of every food group;
-#   c-j, one food group: its domestic and its imported part.
+#   c-d, one food group (fish and seafood; meat and offal): its domestic and its imported part.
 # Each map shows the lowest v at which the EDI is at or below the tolerable level (TWI/7); red, not reached even at 100%.
-# The share of the world population at or below the level against v is in Supplementary Fig. 8.
+# The other six food groups and the share of the world population at or below the level against v are in
+# Supplementary Fig. 8.
 # Inputs: 01_Data/02_Processed/FoodPFAS_trade_conc_country_item.csv, FoodPFAS_trade_intake_country.csv,
 #         FoodPFAS_global_concentration_long.csv; 01_Data/01_Raw/NaturalEarth/ne_110m_admin0_countries_simplified.geojson
 # Output: 04_Figures/Fig4_targets.pdf / .png and Fig4_targets_source_data.xlsx
@@ -56,7 +57,7 @@ assert np.allclose(E0, t.EDI_trade_CE, rtol=1e-3)
 
 # part of the EDI that each policy cuts
 PART = {"Domestic": DOM.sum(axis=1), "Imported": IMP.sum(axis=1), **{f_: DOM[f_] + IMP[f_] for f_ in ORDER}}
-KEYS = list(PART)
+KEYS = ["Domestic", "Imported", "Fish & seafood", "Meat & offal"]     # panels a-d
 RUNS = {k: np.vstack([(E0 - v * PART[k]).values for v in GRID]) for k in KEYS}      # EDI by intensity (rows) and country
 
 
@@ -80,7 +81,7 @@ mapw = 85.0
 maph = mapw * 145 / 360
 XS = [3.0, 92.0]
 TOP, PITCH = 5.0, maph + 5.0
-FH = TOP + 5 * PITCH + 5
+FH = TOP + 2 * PITCH + 5
 fig = plt.figure(figsize=(FW / 25.4, FH / 25.4))
 # sequential ramp of Fig. 5 (ColorBrewer YlGnBu); classes of 20%
 RAMP = LinearSegmentedColormap.from_list("cut", ["#f3f8c0", "#c7e9b4", "#7fcdbb", "#41b6c4", "#1d91c0", "#225ea8", "#253494",
@@ -108,7 +109,7 @@ for f in geo["features"]:
         continue
     polys = f["geometry"]["coordinates"] if f["geometry"]["type"] == "MultiPolygon" else [f["geometry"]["coordinates"]]
     SHAPES.append((iso, [np.array(p[0]) for p in polys]))
-LET = "abcdefghij"
+LET = "abcd"
 for n, k in enumerate(KEYS):
     r, c = divmod(n, 2)
     y = TOP + r * PITCH
@@ -126,7 +127,7 @@ for n, k in enumerate(KEYS):
         sp.set_visible(False)
     fig.text((XS[c] - 2.5) / FW, 1 - (y - 4.6) / FH, str(LET[n]).upper(), fontsize=10, fontweight="bold", va="top")
 fig.legend(handles=[Patch(fc=c, ec="none", label=l) for c, l in zip(BCOL, BLAB)], loc="upper center", ncol=7,
-           bbox_to_anchor=(0.5, 1 - (TOP + 5 * PITCH - 3) / FH), frameon=False, fontsize=8, handlelength=1.1,
+           bbox_to_anchor=(0.5, 1 - (TOP + 2 * PITCH - 3) / FH), frameon=False, fontsize=8, handlelength=1.1,
            columnspacing=1.0, handletextpad=0.4)
 fig.savefig(OUT / "Fig4_targets.pdf")
 fig.savefig(OUT / "Fig4_targets.png", dpi=300)

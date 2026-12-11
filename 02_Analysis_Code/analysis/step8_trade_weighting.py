@@ -201,7 +201,10 @@ def retail_measured_cells(g):
     r = x.groupby(["iso3", "item"])[["wr", "w"]].sum()
     r = set(r[r.wr / r.w >= 0.5].index)
     meas = set(map(tuple, g[g.status.eq("Measured")][["iso3", "item"]].drop_duplicates().values))
-    return r & meas
+    # national composite samples (tier 1, food group level) also already contain imported food: all items of that group
+    comp = x[(x.tier == 1) & x["item"].isna()][["iso3", "module"]].drop_duplicates()
+    comp_items = {(i, it) for i, mo in comp.values for it in s6.ITEMS.get(mo, [])}
+    return (r & meas) | comp_items
 
 
 def main():

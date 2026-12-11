@@ -88,9 +88,9 @@ blues = ["#d4e6fa", "#b0d0f5", "#7fb2ee", "#4a8fe0", "#1f66bf", "#0d3a75"]
 cmapA, normA = ListedColormap(blues), BoundaryNorm(binsA, len(blues))
 total = dict(zip(cty.iso3, cty.total_trade_CE_kg_yr))
 edi = dict(zip(cty.iso3, cty.EDI_trade_CE))
-binsD = [0, 1, 2, 5, 10, 1e9]
-dcol = ["#fbe3cf", "#f7c39a", "#f0995c", "#d9622a", "#9c3a10"]   # dots: one orange hue, light → dark, grows with size
-dsize = [7, 14, 24, 38, 56]
+binsD = [0, 0.63, 1, 1.5, 2, 3, 1e9]                 # tolerable level 0.63 as the first class limit
+dcol = ["#fff1e0", "#fdc58c", "#fd9644", "#e8590c", "#b33a04", "#6b1f02"]   # dots: one orange hue, light → dark, grows with size
+dsize = [6, 11, 17, 25, 36, 52]
 LAND, BORDER = "white", "#9a9a9a"
 
 
@@ -139,8 +139,8 @@ lgA = axA.legend(handles=[Patch(fc=c, ec="none", label=l) for c, l in
 axA.add_artist(lgA)
 # dot legend, lower right (one row, as in Qiu et al. 2025)
 hD = [Line2D([], [], ls="none", marker="o", ms=np.sqrt(sz), mfc=col, mec="#5a5a5a", mew=0.35, label=l)
-      for sz, col, l in zip(dsize, dcol, ["< 1", "1–2", "2–5", "5–10", "> 10"])]
-axA.legend(handles=hD, title="EDI (ng kg$^{-1}$ bw day$^{-1}$)", loc="lower center", bbox_to_anchor=(0.60, 0.01), ncol=5,
+      for sz, col, l in zip(dsize, dcol, ["< 0.63", "0.63–1", "1–1.5", "1.5–2", "2–3", "> 3"])]
+axA.legend(handles=hD, title="EDI (ng kg$^{-1}$ bw day$^{-1}$)", loc="lower center", bbox_to_anchor=(0.60, 0.01), ncol=6,
            frameon=False, fontsize=9, title_fontsize=9, handletextpad=0.2, columnspacing=0.8)
 
 # ---------------- b: population-weighted EDI by continent and food group (as Qiu et al. 2025 Fig. 2B) ----------------

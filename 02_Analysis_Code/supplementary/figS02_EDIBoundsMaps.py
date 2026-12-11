@@ -38,7 +38,7 @@ SOURCE_XLSX = os.path.join(FIGS, "FigS02_EDIBoundsMaps_source_data.xlsx")
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Liberation Sans"], "font.size": 9,
                      "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
                      "xtick.major.size": 2.5, "ytick.major.size": 2.5, "pdf.fonttype": 42})
-BLUES = ["#d4e6fa", "#b0d0f5", "#7fb2ee", "#4a8fe0", "#1f66bf", "#0d3a75"]
+BLUES = ["#ffffcc", "#c7e9b4", "#7fcdbb", "#41b6c4", "#2c7fb8", "#253494"]   # same palette as Fig. 2C
 BINS = [0, 0.5, 1, 2, 5, 10, 1e9]
 LABELS = ["< 0.5", "0.5–1", "1–2", "2–5", "5–10", "> 10"]
 BORDER = "#9a9a9a"

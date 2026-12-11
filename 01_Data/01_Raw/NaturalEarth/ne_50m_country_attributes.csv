@@ -1,0 +1,243 @@
+iso_a3,adm0_a3,iso_n3,continent,region_un,subregion,name,income_grp,region_wb,iso3
+ZWE,ZWE,716,Africa,Africa,Eastern Africa,Zimbabwe,5. Low income,Sub-Saharan Africa,ZWE
+ZMB,ZMB,894,Africa,Africa,Eastern Africa,Zambia,4. Lower middle income,Sub-Saharan Africa,ZMB
+YEM,YEM,887,Asia,Asia,Western Asia,Yemen,4. Lower middle income,Middle East & North Africa,YEM
+VNM,VNM,704,Asia,Asia,South-Eastern Asia,Vietnam,4. Lower middle income,East Asia & Pacific,VNM
+VEN,VEN,862,South America,Americas,South America,Venezuela,3. Upper middle income,Latin America & Caribbean,VEN
+VAT,VAT,336,Europe,Europe,Southern Europe,Vatican,2. High income: nonOECD,Europe & Central Asia,VAT
+VUT,VUT,548,Oceania,Oceania,Melanesia,Vanuatu,4. Lower middle income,East Asia & Pacific,VUT
+UZB,UZB,860,Asia,Asia,Central Asia,Uzbekistan,4. Lower middle income,Europe & Central Asia,UZB
+URY,URY,858,South America,Americas,South America,Uruguay,3. Upper middle income,Latin America & Caribbean,URY
+FSM,FSM,583,Oceania,Oceania,Micronesia,Micronesia,4. Lower middle income,East Asia & Pacific,FSM
+MHL,MHL,584,Oceania,Oceania,Micronesia,Marshall Is.,4. Lower middle income,East Asia & Pacific,MHL
+MNP,MNP,580,Oceania,Oceania,Micronesia,N. Mariana Is.,2. High income: nonOECD,East Asia & Pacific,MNP
+VIR,VIR,850,North America,Americas,Caribbean,U.S. Virgin Is.,2. High income: nonOECD,Latin America & Caribbean,VIR
+GUM,GUM,316,Oceania,Oceania,Micronesia,Guam,2. High income: nonOECD,East Asia & Pacific,GUM
+ASM,ASM,016,Oceania,Oceania,Polynesia,American Samoa,3. Upper middle income,East Asia & Pacific,ASM
+PRI,PRI,630,North America,Americas,Caribbean,Puerto Rico,2. High income: nonOECD,Latin America & Caribbean,PRI
+USA,USA,840,North America,Americas,Northern America,United States of America,1. High income: OECD,North America,USA
+SGS,SGS,239,Seven seas (open ocean),Americas,Seven seas (open ocean),S. Geo. and the Is.,5. Low income,Antarctica,SGS
+IOT,IOT,086,Seven seas (open ocean),Africa,Seven seas (open ocean),Br. Indian Ocean Ter.,2. High income: nonOECD,Sub-Saharan Africa,IOT
+SHN,SHN,654,Seven seas (open ocean),Africa,Western Africa,Saint Helena,4. Lower middle income,Sub-Saharan Africa,SHN
+PCN,PCN,612,Oceania,Oceania,Polynesia,Pitcairn Is.,5. Low income,East Asia & Pacific,PCN
+AIA,AIA,660,North America,Americas,Caribbean,Anguilla,3. Upper middle income,Latin America & Caribbean,AIA
+FLK,FLK,238,South America,Americas,South America,Falkland Is.,1. High income: OECD,Latin America & Caribbean,FLK
+CYM,CYM,136,North America,Americas,Caribbean,Cayman Is.,2. High income: nonOECD,Latin America & Caribbean,CYM
+BMU,BMU,060,North America,Americas,Northern America,Bermuda,2. High income: nonOECD,North America,BMU
+VGB,VGB,092,North America,Americas,Caribbean,British Virgin Is.,1. High income: OECD,Latin America & Caribbean,VGB
+TCA,TCA,796,North America,Americas,Caribbean,Turks and Caicos Is.,2. High income: nonOECD,Latin America & Caribbean,TCA
+MSR,MSR,500,North America,Americas,Caribbean,Montserrat,4. Lower middle income,Latin America & Caribbean,MSR
+JEY,JEY,832,Europe,Europe,Northern Europe,Jersey,2. High income: nonOECD,Europe & Central Asia,JEY
+GGY,GGY,831,Europe,Europe,Northern Europe,Guernsey,2. High income: nonOECD,Europe & Central Asia,GGY
+IMN,IMN,833,Europe,Europe,Northern Europe,Isle of Man,2. High income: nonOECD,Europe & Central Asia,IMN
+GBR,GBR,826,Europe,Europe,Northern Europe,United Kingdom,1. High income: OECD,Europe & Central Asia,GBR
+ARE,ARE,784,Asia,Asia,Western Asia,United Arab Emirates,2. High income: nonOECD,Middle East & North Africa,ARE
+UKR,UKR,804,Europe,Europe,Eastern Europe,Ukraine,4. Lower middle income,Europe & Central Asia,UKR
+UGA,UGA,800,Africa,Africa,Eastern Africa,Uganda,5. Low income,Sub-Saharan Africa,UGA
+TKM,TKM,795,Asia,Asia,Central Asia,Turkmenistan,3. Upper middle income,Europe & Central Asia,TKM
+TUR,TUR,792,Asia,Asia,Western Asia,Turkey,3. Upper middle income,Europe & Central Asia,TUR
+TUN,TUN,788,Africa,Africa,Northern Africa,Tunisia,3. Upper middle income,Middle East & North Africa,TUN
+TTO,TTO,780,North America,Americas,Caribbean,Trinidad and Tobago,2. High income: nonOECD,Latin America & Caribbean,TTO
+TON,TON,776,Oceania,Oceania,Polynesia,Tonga,4. Lower middle income,East Asia & Pacific,TON
+TGO,TGO,768,Africa,Africa,Western Africa,Togo,5. Low income,Sub-Saharan Africa,TGO
+TLS,TLS,626,Asia,Asia,South-Eastern Asia,Timor-Leste,4. Lower middle income,East Asia & Pacific,TLS
+THA,THA,764,Asia,Asia,South-Eastern Asia,Thailand,3. Upper middle income,East Asia & Pacific,THA
+TZA,TZA,834,Africa,Africa,Eastern Africa,Tanzania,5. Low income,Sub-Saharan Africa,TZA
+TJK,TJK,762,Asia,Asia,Central Asia,Tajikistan,5. Low income,Europe & Central Asia,TJK
+TWN,TWN,158,Asia,Asia,Eastern Asia,Taiwan,2. High income: nonOECD,East Asia & Pacific,TWN
+SYR,SYR,760,Asia,Asia,Western Asia,Syria,4. Lower middle income,Middle East & North Africa,SYR
+CHE,CHE,756,Europe,Europe,Western Europe,Switzerland,1. High income: OECD,Europe & Central Asia,CHE
+SWE,SWE,752,Europe,Europe,Northern Europe,Sweden,1. High income: OECD,Europe & Central Asia,SWE
+SWZ,SWZ,748,Africa,Africa,Southern Africa,eSwatini,4. Lower middle income,Sub-Saharan Africa,SWZ
+SUR,SUR,740,South America,Americas,South America,Suriname,3. Upper middle income,Latin America & Caribbean,SUR
+SSD,SDS,728,Africa,Africa,Eastern Africa,S. Sudan,5. Low income,Sub-Saharan Africa,SSD
+SDN,SDN,729,Africa,Africa,Northern Africa,Sudan,4. Lower middle income,Sub-Saharan Africa,SDN
+LKA,LKA,144,Asia,Asia,Southern Asia,Sri Lanka,4. Lower middle income,South Asia,LKA
+ESP,ESP,724,Europe,Europe,Southern Europe,Spain,1. High income: OECD,Europe & Central Asia,ESP
+KOR,KOR,410,Asia,Asia,Eastern Asia,South Korea,1. High income: OECD,East Asia & Pacific,KOR
+ZAF,ZAF,710,Africa,Africa,Southern Africa,South Africa,3. Upper middle income,Sub-Saharan Africa,ZAF
+SOM,SOM,706,Africa,Africa,Eastern Africa,Somalia,5. Low income,Sub-Saharan Africa,SOM
+-99,SOL,-99,Africa,Africa,Eastern Africa,Somaliland,4. Lower middle income,Sub-Saharan Africa,SOL
+SLB,SLB,090,Oceania,Oceania,Melanesia,Solomon Is.,4. Lower middle income,East Asia & Pacific,SLB
+SVK,SVK,703,Europe,Europe,Eastern Europe,Slovakia,1. High income: OECD,Europe & Central Asia,SVK
+SVN,SVN,705,Europe,Europe,Southern Europe,Slovenia,1. High income: OECD,Europe & Central Asia,SVN
+SGP,SGP,702,Asia,Asia,South-Eastern Asia,Singapore,2. High income: nonOECD,East Asia & Pacific,SGP
+SLE,SLE,694,Africa,Africa,Western Africa,Sierra Leone,5. Low income,Sub-Saharan Africa,SLE
+SYC,SYC,690,Seven seas (open ocean),Africa,Eastern Africa,Seychelles,3. Upper middle income,Sub-Saharan Africa,SYC
+SRB,SRB,688,Europe,Europe,Southern Europe,Serbia,3. Upper middle income,Europe & Central Asia,SRB
+SEN,SEN,686,Africa,Africa,Western Africa,Senegal,4. Lower middle income,Sub-Saharan Africa,SEN
+SAU,SAU,682,Asia,Asia,Western Asia,Saudi Arabia,2. High income: nonOECD,Middle East & North Africa,SAU
+STP,STP,678,Africa,Africa,Middle Africa,São Tomé and Principe,4. Lower middle income,Sub-Saharan Africa,STP
+SMR,SMR,674,Europe,Europe,Southern Europe,San Marino,2. High income: nonOECD,Europe & Central Asia,SMR
+WSM,WSM,882,Oceania,Oceania,Polynesia,Samoa,4. Lower middle income,East Asia & Pacific,WSM
+VCT,VCT,670,North America,Americas,Caribbean,St. Vin. and Gren.,3. Upper middle income,Latin America & Caribbean,VCT
+LCA,LCA,662,North America,Americas,Caribbean,Saint Lucia,3. Upper middle income,Latin America & Caribbean,LCA
+KNA,KNA,659,North America,Americas,Caribbean,St. Kitts and Nevis,2. High income: nonOECD,Latin America & Caribbean,KNA
+RWA,RWA,646,Africa,Africa,Eastern Africa,Rwanda,5. Low income,Sub-Saharan Africa,RWA
+RUS,RUS,643,Europe,Europe,Eastern Europe,Russia,3. Upper middle income,Europe & Central Asia,RUS
+ROU,ROU,642,Europe,Europe,Eastern Europe,Romania,3. Upper middle income,Europe & Central Asia,ROU
+QAT,QAT,634,Asia,Asia,Western Asia,Qatar,2. High income: nonOECD,Middle East & North Africa,QAT
+PRT,PRT,620,Europe,Europe,Southern Europe,Portugal,1. High income: OECD,Europe & Central Asia,PRT
+POL,POL,616,Europe,Europe,Eastern Europe,Poland,1. High income: OECD,Europe & Central Asia,POL
+PHL,PHL,608,Asia,Asia,South-Eastern Asia,Philippines,4. Lower middle income,East Asia & Pacific,PHL
+PER,PER,604,South America,Americas,South America,Peru,3. Upper middle income,Latin America & Caribbean,PER
+PRY,PRY,600,South America,Americas,South America,Paraguay,4. Lower middle income,Latin America & Caribbean,PRY
+PNG,PNG,598,Oceania,Oceania,Melanesia,Papua New Guinea,4. Lower middle income,East Asia & Pacific,PNG
+PAN,PAN,591,North America,Americas,Central America,Panama,3. Upper middle income,Latin America & Caribbean,PAN
+PLW,PLW,585,Oceania,Oceania,Micronesia,Palau,3. Upper middle income,East Asia & Pacific,PLW
+PAK,PAK,586,Asia,Asia,Southern Asia,Pakistan,4. Lower middle income,South Asia,PAK
+OMN,OMN,512,Asia,Asia,Western Asia,Oman,2. High income: nonOECD,Middle East & North Africa,OMN
+-99,NOR,-99,Europe,Europe,Northern Europe,Norway,1. High income: OECD,Europe & Central Asia,NOR
+PRK,PRK,408,Asia,Asia,Eastern Asia,North Korea,5. Low income,East Asia & Pacific,PRK
+NGA,NGA,566,Africa,Africa,Western Africa,Nigeria,4. Lower middle income,Sub-Saharan Africa,NGA
+NER,NER,562,Africa,Africa,Western Africa,Niger,5. Low income,Sub-Saharan Africa,NER
+NIC,NIC,558,North America,Americas,Central America,Nicaragua,4. Lower middle income,Latin America & Caribbean,NIC
+NZL,NZL,554,Oceania,Oceania,Australia and New Zealand,New Zealand,1. High income: OECD,East Asia & Pacific,NZL
+NIU,NIU,570,Oceania,Oceania,Polynesia,Niue,3. Upper middle income,East Asia & Pacific,NIU
+COK,COK,184,Oceania,Oceania,Polynesia,Cook Is.,3. Upper middle income,East Asia & Pacific,COK
+NLD,NLD,528,Europe,Europe,Western Europe,Netherlands,1. High income: OECD,Europe & Central Asia,NLD
+ABW,ABW,533,North America,Americas,Caribbean,Aruba,2. High income: nonOECD,Latin America & Caribbean,ABW
+CUW,CUW,531,North America,Americas,Caribbean,Curaçao,2. High income: nonOECD,Latin America & Caribbean,CUW
+NPL,NPL,524,Asia,Asia,Southern Asia,Nepal,5. Low income,South Asia,NPL
+NRU,NRU,520,Oceania,Oceania,Micronesia,Nauru,4. Lower middle income,East Asia & Pacific,NRU
+NAM,NAM,516,Africa,Africa,Southern Africa,Namibia,3. Upper middle income,Sub-Saharan Africa,NAM
+MOZ,MOZ,508,Africa,Africa,Eastern Africa,Mozambique,5. Low income,Sub-Saharan Africa,MOZ
+MAR,MAR,504,Africa,Africa,Northern Africa,Morocco,4. Lower middle income,Middle East & North Africa,MAR
+ESH,SAH,732,Africa,Africa,Northern Africa,W. Sahara,5. Low income,Middle East & North Africa,ESH
+MNE,MNE,499,Europe,Europe,Southern Europe,Montenegro,3. Upper middle income,Europe & Central Asia,MNE
+MNG,MNG,496,Asia,Asia,Eastern Asia,Mongolia,4. Lower middle income,East Asia & Pacific,MNG
+MDA,MDA,498,Europe,Europe,Eastern Europe,Moldova,4. Lower middle income,Europe & Central Asia,MDA
+MCO,MCO,492,Europe,Europe,Western Europe,Monaco,2. High income: nonOECD,Europe & Central Asia,MCO
+MEX,MEX,484,North America,Americas,Central America,Mexico,3. Upper middle income,Latin America & Caribbean,MEX
+MUS,MUS,480,Seven seas (open ocean),Africa,Eastern Africa,Mauritius,3. Upper middle income,Sub-Saharan Africa,MUS
+MRT,MRT,478,Africa,Africa,Western Africa,Mauritania,5. Low income,Sub-Saharan Africa,MRT
+MLT,MLT,470,Europe,Europe,Southern Europe,Malta,2. High income: nonOECD,Middle East & North Africa,MLT
+MLI,MLI,466,Africa,Africa,Western Africa,Mali,5. Low income,Sub-Saharan Africa,MLI
+MDV,MDV,462,Seven seas (open ocean),Asia,Southern Asia,Maldives,3. Upper middle income,South Asia,MDV
+MYS,MYS,458,Asia,Asia,South-Eastern Asia,Malaysia,3. Upper middle income,East Asia & Pacific,MYS
+MWI,MWI,454,Africa,Africa,Eastern Africa,Malawi,5. Low income,Sub-Saharan Africa,MWI
+MDG,MDG,450,Africa,Africa,Eastern Africa,Madagascar,5. Low income,Sub-Saharan Africa,MDG
+MKD,MKD,807,Europe,Europe,Southern Europe,North Macedonia,3. Upper middle income,Europe & Central Asia,MKD
+LUX,LUX,442,Europe,Europe,Western Europe,Luxembourg,1. High income: OECD,Europe & Central Asia,LUX
+LTU,LTU,440,Europe,Europe,Northern Europe,Lithuania,3. Upper middle income,Europe & Central Asia,LTU
+LIE,LIE,438,Europe,Europe,Western Europe,Liechtenstein,2. High income: nonOECD,Europe & Central Asia,LIE
+LBY,LBY,434,Africa,Africa,Northern Africa,Libya,3. Upper middle income,Middle East & North Africa,LBY
+LBR,LBR,430,Africa,Africa,Western Africa,Liberia,5. Low income,Sub-Saharan Africa,LBR
+LSO,LSO,426,Africa,Africa,Southern Africa,Lesotho,4. Lower middle income,Sub-Saharan Africa,LSO
+LBN,LBN,422,Asia,Asia,Western Asia,Lebanon,3. Upper middle income,Middle East & North Africa,LBN
+LVA,LVA,428,Europe,Europe,Northern Europe,Latvia,3. Upper middle income,Europe & Central Asia,LVA
+LAO,LAO,418,Asia,Asia,South-Eastern Asia,Laos,4. Lower middle income,East Asia & Pacific,LAO
+KGZ,KGZ,417,Asia,Asia,Central Asia,Kyrgyzstan,5. Low income,Europe & Central Asia,KGZ
+KWT,KWT,414,Asia,Asia,Western Asia,Kuwait,2. High income: nonOECD,Middle East & North Africa,KWT
+-99,KOS,-99,Europe,Europe,Southern Europe,Kosovo,4. Lower middle income,Europe & Central Asia,KOS
+KIR,KIR,296,Oceania,Oceania,Micronesia,Kiribati,4. Lower middle income,East Asia & Pacific,KIR
+KEN,KEN,404,Africa,Africa,Eastern Africa,Kenya,5. Low income,Sub-Saharan Africa,KEN
+KAZ,KAZ,398,Asia,Asia,Central Asia,Kazakhstan,3. Upper middle income,Europe & Central Asia,KAZ
+JOR,JOR,400,Asia,Asia,Western Asia,Jordan,3. Upper middle income,Middle East & North Africa,JOR
+JPN,JPN,392,Asia,Asia,Eastern Asia,Japan,1. High income: OECD,East Asia & Pacific,JPN
+JAM,JAM,388,North America,Americas,Caribbean,Jamaica,3. Upper middle income,Latin America & Caribbean,JAM
+ITA,ITA,380,Europe,Europe,Southern Europe,Italy,1. High income: OECD,Europe & Central Asia,ITA
+ISR,ISR,376,Asia,Asia,Western Asia,Israel,1. High income: OECD,Middle East & North Africa,ISR
+PSE,PSX,275,Asia,Asia,Western Asia,Palestine,4. Lower middle income,Middle East & North Africa,PSE
+IRL,IRL,372,Europe,Europe,Northern Europe,Ireland,1. High income: OECD,Europe & Central Asia,IRL
+IRQ,IRQ,368,Asia,Asia,Western Asia,Iraq,4. Lower middle income,Middle East & North Africa,IRQ
+IRN,IRN,364,Asia,Asia,Southern Asia,Iran,3. Upper middle income,Middle East & North Africa,IRN
+IDN,IDN,360,Asia,Asia,South-Eastern Asia,Indonesia,4. Lower middle income,East Asia & Pacific,IDN
+IND,IND,356,Asia,Asia,Southern Asia,India,4. Lower middle income,South Asia,IND
+ISL,ISL,352,Europe,Europe,Northern Europe,Iceland,1. High income: OECD,Europe & Central Asia,ISL
+HUN,HUN,348,Europe,Europe,Eastern Europe,Hungary,1. High income: OECD,Europe & Central Asia,HUN
+HND,HND,340,North America,Americas,Central America,Honduras,4. Lower middle income,Latin America & Caribbean,HND
+HTI,HTI,332,North America,Americas,Caribbean,Haiti,5. Low income,Latin America & Caribbean,HTI
+GUY,GUY,328,South America,Americas,South America,Guyana,4. Lower middle income,Latin America & Caribbean,GUY
+GNB,GNB,624,Africa,Africa,Western Africa,Guinea-Bissau,5. Low income,Sub-Saharan Africa,GNB
+GIN,GIN,324,Africa,Africa,Western Africa,Guinea,5. Low income,Sub-Saharan Africa,GIN
+GTM,GTM,320,North America,Americas,Central America,Guatemala,4. Lower middle income,Latin America & Caribbean,GTM
+GRD,GRD,308,North America,Americas,Caribbean,Grenada,3. Upper middle income,Latin America & Caribbean,GRD
+GRC,GRC,300,Europe,Europe,Southern Europe,Greece,1. High income: OECD,Europe & Central Asia,GRC
+GHA,GHA,288,Africa,Africa,Western Africa,Ghana,4. Lower middle income,Sub-Saharan Africa,GHA
+DEU,DEU,276,Europe,Europe,Western Europe,Germany,1. High income: OECD,Europe & Central Asia,DEU
+GEO,GEO,268,Asia,Asia,Western Asia,Georgia,4. Lower middle income,Europe & Central Asia,GEO
+GMB,GMB,270,Africa,Africa,Western Africa,Gambia,5. Low income,Sub-Saharan Africa,GMB
+GAB,GAB,266,Africa,Africa,Middle Africa,Gabon,3. Upper middle income,Sub-Saharan Africa,GAB
+-99,FRA,-99,Europe,Europe,Western Europe,France,1. High income: OECD,Europe & Central Asia,FRA
+SPM,SPM,666,North America,Americas,Northern America,St. Pierre and Miquelon,3. Upper middle income,North America,SPM
+WLF,WLF,876,Oceania,Oceania,Polynesia,Wallis and Futuna Is.,4. Lower middle income,East Asia & Pacific,WLF
+MAF,MAF,663,North America,Americas,Caribbean,St-Martin,2. High income: nonOECD,Latin America & Caribbean,MAF
+BLM,BLM,652,North America,Americas,Caribbean,St-Barthélemy,1. High income: OECD,Latin America & Caribbean,BLM
+PYF,PYF,258,Oceania,Oceania,Polynesia,Fr. Polynesia,2. High income: nonOECD,East Asia & Pacific,PYF
+NCL,NCL,540,Oceania,Oceania,Melanesia,New Caledonia,2. High income: nonOECD,East Asia & Pacific,NCL
+ATF,ATF,260,Seven seas (open ocean),Africa,Seven seas (open ocean),Fr. S. Antarctic Lands,2. High income: nonOECD,Sub-Saharan Africa,ATF
+ALA,ALD,248,Europe,Europe,Northern Europe,Åland,1. High income: OECD,Europe & Central Asia,ALA
+FIN,FIN,246,Europe,Europe,Northern Europe,Finland,1. High income: OECD,Europe & Central Asia,FIN
+FJI,FJI,242,Oceania,Oceania,Melanesia,Fiji,4. Lower middle income,East Asia & Pacific,FJI
+ETH,ETH,231,Africa,Africa,Eastern Africa,Ethiopia,5. Low income,Sub-Saharan Africa,ETH
+EST,EST,233,Europe,Europe,Northern Europe,Estonia,1. High income: OECD,Europe & Central Asia,EST
+ERI,ERI,232,Africa,Africa,Eastern Africa,Eritrea,5. Low income,Sub-Saharan Africa,ERI
+GNQ,GNQ,226,Africa,Africa,Middle Africa,Eq. Guinea,2. High income: nonOECD,Sub-Saharan Africa,GNQ
+SLV,SLV,222,North America,Americas,Central America,El Salvador,4. Lower middle income,Latin America & Caribbean,SLV
+EGY,EGY,818,Africa,Africa,Northern Africa,Egypt,4. Lower middle income,Middle East & North Africa,EGY
+ECU,ECU,218,South America,Americas,South America,Ecuador,3. Upper middle income,Latin America & Caribbean,ECU
+DOM,DOM,214,North America,Americas,Caribbean,Dominican Rep.,3. Upper middle income,Latin America & Caribbean,DOM
+DMA,DMA,212,North America,Americas,Caribbean,Dominica,3. Upper middle income,Latin America & Caribbean,DMA
+DJI,DJI,262,Africa,Africa,Eastern Africa,Djibouti,4. Lower middle income,Middle East & North Africa,DJI
+GRL,GRL,304,North America,Americas,Northern America,Greenland,2. High income: nonOECD,Europe & Central Asia,GRL
+FRO,FRO,234,Europe,Europe,Northern Europe,Faeroe Is.,2. High income: nonOECD,Europe & Central Asia,FRO
+DNK,DNK,208,Europe,Europe,Northern Europe,Denmark,1. High income: OECD,Europe & Central Asia,DNK
+CZE,CZE,203,Europe,Europe,Eastern Europe,Czechia,1. High income: OECD,Europe & Central Asia,CZE
+-99,CYN,-99,Asia,Asia,Western Asia,N. Cyprus,3. Upper middle income,Europe & Central Asia,CYN
+CYP,CYP,196,Asia,Asia,Western Asia,Cyprus,2. High income: nonOECD,Europe & Central Asia,CYP
+CUB,CUB,192,North America,Americas,Caribbean,Cuba,3. Upper middle income,Latin America & Caribbean,CUB
+HRV,HRV,191,Europe,Europe,Southern Europe,Croatia,2. High income: nonOECD,Europe & Central Asia,HRV
+CIV,CIV,384,Africa,Africa,Western Africa,Côte d'Ivoire,4. Lower middle income,Sub-Saharan Africa,CIV
+CRI,CRI,188,North America,Americas,Central America,Costa Rica,3. Upper middle income,Latin America & Caribbean,CRI
+COD,COD,180,Africa,Africa,Middle Africa,Dem. Rep. Congo,5. Low income,Sub-Saharan Africa,COD
+COG,COG,178,Africa,Africa,Middle Africa,Congo,4. Lower middle income,Sub-Saharan Africa,COG
+COM,COM,174,Africa,Africa,Eastern Africa,Comoros,5. Low income,Sub-Saharan Africa,COM
+COL,COL,170,South America,Americas,South America,Colombia,3. Upper middle income,Latin America & Caribbean,COL
+CHN,CHN,156,Asia,Asia,Eastern Asia,China,3. Upper middle income,East Asia & Pacific,CHN
+MAC,MAC,446,Asia,Asia,Eastern Asia,Macao,2. High income: nonOECD,East Asia & Pacific,MAC
+HKG,HKG,344,Asia,Asia,Eastern Asia,Hong Kong,2. High income: nonOECD,East Asia & Pacific,HKG
+CHL,CHL,152,South America,Americas,South America,Chile,3. Upper middle income,Latin America & Caribbean,CHL
+TCD,TCD,148,Africa,Africa,Middle Africa,Chad,5. Low income,Sub-Saharan Africa,TCD
+CAF,CAF,140,Africa,Africa,Middle Africa,Central African Rep.,5. Low income,Sub-Saharan Africa,CAF
+CPV,CPV,132,Africa,Africa,Western Africa,Cabo Verde,4. Lower middle income,Sub-Saharan Africa,CPV
+CAN,CAN,124,North America,Americas,Northern America,Canada,1. High income: OECD,North America,CAN
+CMR,CMR,120,Africa,Africa,Middle Africa,Cameroon,4. Lower middle income,Sub-Saharan Africa,CMR
+KHM,KHM,116,Asia,Asia,South-Eastern Asia,Cambodia,5. Low income,East Asia & Pacific,KHM
+MMR,MMR,104,Asia,Asia,South-Eastern Asia,Myanmar,5. Low income,East Asia & Pacific,MMR
+BDI,BDI,108,Africa,Africa,Eastern Africa,Burundi,5. Low income,Sub-Saharan Africa,BDI
+BFA,BFA,854,Africa,Africa,Western Africa,Burkina Faso,5. Low income,Sub-Saharan Africa,BFA
+BGR,BGR,100,Europe,Europe,Eastern Europe,Bulgaria,3. Upper middle income,Europe & Central Asia,BGR
+BRN,BRN,096,Asia,Asia,South-Eastern Asia,Brunei,2. High income: nonOECD,East Asia & Pacific,BRN
+BRA,BRA,076,South America,Americas,South America,Brazil,3. Upper middle income,Latin America & Caribbean,BRA
+BWA,BWA,072,Africa,Africa,Southern Africa,Botswana,3. Upper middle income,Sub-Saharan Africa,BWA
+BIH,BIH,070,Europe,Europe,Southern Europe,Bosnia and Herz.,3. Upper middle income,Europe & Central Asia,BIH
+BOL,BOL,068,South America,Americas,South America,Bolivia,4. Lower middle income,Latin America & Caribbean,BOL
+BTN,BTN,064,Asia,Asia,Southern Asia,Bhutan,4. Lower middle income,South Asia,BTN
+BEN,BEN,204,Africa,Africa,Western Africa,Benin,5. Low income,Sub-Saharan Africa,BEN
+BLZ,BLZ,084,North America,Americas,Central America,Belize,4. Lower middle income,Latin America & Caribbean,BLZ
+BEL,BEL,056,Europe,Europe,Western Europe,Belgium,1. High income: OECD,Europe & Central Asia,BEL
+BLR,BLR,112,Europe,Europe,Eastern Europe,Belarus,3. Upper middle income,Europe & Central Asia,BLR
+BRB,BRB,052,North America,Americas,Caribbean,Barbados,2. High income: nonOECD,Latin America & Caribbean,BRB
+BGD,BGD,050,Asia,Asia,Southern Asia,Bangladesh,5. Low income,South Asia,BGD
+BHR,BHR,048,Asia,Asia,Western Asia,Bahrain,2. High income: nonOECD,Middle East & North Africa,BHR
+BHS,BHS,044,North America,Americas,Caribbean,Bahamas,2. High income: nonOECD,Latin America & Caribbean,BHS
+AZE,AZE,031,Asia,Asia,Western Asia,Azerbaijan,3. Upper middle income,Europe & Central Asia,AZE
+AUT,AUT,040,Europe,Europe,Western Europe,Austria,1. High income: OECD,Europe & Central Asia,AUT
+AUS,AUS,036,Oceania,Oceania,Australia and New Zealand,Australia,1. High income: OECD,East Asia & Pacific,AUS
+-99,IOA,-99,Asia,Africa,Seven seas (open ocean),Indian Ocean Ter.,2. High income: nonOECD,East Asia & Pacific,IOA
+HMD,HMD,334,Seven seas (open ocean),Africa,Seven seas (open ocean),Heard I. and McDonald Is.,5. Low income,Sub-Saharan Africa,HMD
+NFK,NFK,574,Oceania,Oceania,Australia and New Zealand,Norfolk Island,4. Lower middle income,East Asia & Pacific,NFK
+-99,ATC,036,Oceania,Oceania,Australia and New Zealand,Ashmore and Cartier Is.,5. Low income,East Asia & Pacific,ATC
+ARM,ARM,051,Asia,Asia,Western Asia,Armenia,4. Lower middle income,Europe & Central Asia,ARM
+ARG,ARG,032,South America,Americas,South America,Argentina,3. Upper middle income,Latin America & Caribbean,ARG
+ATG,ATG,028,North America,Americas,Caribbean,Antigua and Barb.,3. Upper middle income,Latin America & Caribbean,ATG
+AGO,AGO,024,Africa,Africa,Middle Africa,Angola,3. Upper middle income,Sub-Saharan Africa,AGO
+AND,AND,020,Europe,Europe,Southern Europe,Andorra,2. High income: nonOECD,Europe & Central Asia,AND
+DZA,DZA,012,Africa,Africa,Northern Africa,Algeria,3. Upper middle income,Middle East & North Africa,DZA
+ALB,ALB,008,Europe,Europe,Southern Europe,Albania,4. Lower middle income,Europe & Central Asia,ALB
+AFG,AFG,004,Asia,Asia,Southern Asia,Afghanistan,5. Low income,South Asia,AFG
+-99,KAS,-99,Asia,Asia,Southern Asia,Siachen Glacier,4. Lower middle income,South Asia,KAS
+ATA,ATA,010,Antarctica,Antarctica,Antarctica,Antarctica,2. High income: nonOECD,Antarctica,ATA
+SXM,SXM,534,North America,Americas,Caribbean,Sint Maarten,2. High income: nonOECD,Latin America & Caribbean,SXM
+TUV,TUV,798,Oceania,Oceania,Polynesia,Tuvalu,3. Upper middle income,East Asia & Pacific,TUV
